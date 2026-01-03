@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livro Caixa - Controle Financeiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f4;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #005824;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header img {
+            height: 100px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid #e0e0e0;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #005824;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #005824;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #005824;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 88, 36, 0.4);
+            background: #00441b;
+        }
+
+        .btn-secondary {
+            background: #666666;
+        }
+        
+        .btn-secondary:hover {
+            background: #444444;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            padding: 30px;
+            display: none;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        .saldo-anterior {
+            background: #333333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .saldo-anterior label {
+            color: white;
+            font-weight: 600;
+        }
+
+        .saldo-anterior input {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            width: 150px;
+        }
+
+        .saldo-anterior button {
+            padding: 10px 20px;
+            background: white;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .form-section h3 {
+            color: #005824;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        select, input[type="text"], input[type="date"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            width: auto;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .table-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .table-section h3 {
+            color: #005824;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #005824;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+
+        tbody tr.selected {
+            background: #e3f2fd;
+        }
+
+        .resumo-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .resumo-section h3 {
+            color: #005824;
+            margin-bottom: 20px;
+        }
+
+        .resumo-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .resumo-item.anterior {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .resumo-item.entradas {
+            background: #005824;
+            color: white;
+        }
+
+        .resumo-item.saidas {
+            background: #333333;
+            color: white;
+        }
+
+        .resumo-item.saldo {
+            background: #666666;
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .resumo-item.total {
+            background: #000000;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-action {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-graficos {
+            background: #005824;
+            color: white;
+        }
+
+        .btn-previsao {
+            background: #333333;
+            color: white;
+        }
+
+        .btn-pdf {
+            background: #666666;
+            color: white;
+        }
+
+        .btn-importar {
+            background: #999999;
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .user-info {
+            text-align: right;
+            padding: 10px 30px;
+            background: #f8f9fa;
+            color: #005824;
+            font-weight: 600;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .btn-logout {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #005824;
+        }
+
+        .close {
+            font-size: 2em;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .percentual-section {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .percentual-section h4 {
+            color: #005824;
+            margin-bottom: 10px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #999999;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .file-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: #005824;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="LOGOIPB2.png" alt="Logo da empresa" class="logo">
+            <h1>💰 LIVRO CAIXA</h1>
+            <p>Sistema de Controle Financeiro</p>
+        </div>
+
+        <!-- Tela de Login -->
+        <div id="loginScreen" class="login-container">
+            <h2>Acesso ao Sistema</h2>
+            <div class="form-group">
+                <label>Usuário:</label>
+                <input type="text" id="loginUsuario" placeholder="Digite seu usuário">
+            </div>
+            <div class="form-group">
+                <label>Senha:</label>
+                <input type="password" id="loginSenha" placeholder="Digite sua senha">
+            </div>
+            <button class="btn" onclick="fazerLogin()">ENTRAR</button>
+            <button class="btn btn-secondary" onclick="mostrarCadastro()">CADASTRAR NOVO USUÁRIO</button>
+        </div>
+
+        <!-- Tela de Cadastro -->
+        <div id="cadastroScreen" class="login-container hidden">
+            <h2>Cadastro de Usuário</h2>
+            <div class="form-group">
+                <label>Usuário:</label>
+                <input type="text" id="cadastroUsuario" placeholder="Escolha um usuário">
+            </div>
+            <div class="form-group">
+                <label>Senha:</label>
+                <input type="password" id="cadastroSenha" placeholder="Escolha uma senha (mín. 4 caracteres)">
+            </div>
+            <button class="btn" onclick="cadastrarUsuario()">CADASTRAR</button>
+            <button class="btn btn-secondary" onclick="voltarLogin()">VOLTAR</button>
+        </div>
+
+        <!-- Tela Principal -->
+        <div id="mainScreen" class="main-content">
+            <div class="user-info">
+                Usuário: <span id="nomeUsuario"></span>
+                <button class="btn-logout" onclick="sair()">Sair</button>
+            </div>
+
+            <!-- Saldo Anterior -->
+            <div class="saldo-anterior">
+                <label>Saldo do Ano Anterior (R$):</label>
+                <input type="number" id="saldoAnterior" value="0" step="0.01">
+                <button onclick="atualizarSaldoAnterior()">Atualizar</button>
+            </div>
+
+            <!-- Formulário de Nova Movimentação -->
+            <div class="form-section">
+                <h3>Nova Movimentação</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Data:</label>
+                        <input type="date" id="data">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo:</label>
+                        <select id="tipo" onchange="atualizarCategorias()">
+                            <option value="">Selecione</option>
+                            <option value="Entrada">Entrada</option>
+                            <option value="Saida">Saída</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria:</label>
+                        <select id="categoria">
+                            <option value="">Selecione o tipo primeiro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição:</label>
+                        <input type="text" id="descricao" placeholder="Descrição da movimentação">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor (R$):</label>
+                        <input type="number" id="valor" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+
+                <!-- Seção de Porcentagem -->
+                <div class="percentual-section">
+                    <h4>Calcular por Porcentagem</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Porcentagem (%):</label>
+                            <input type="number" id="percentual" step="0.01" placeholder="Ex: 30">
+                        </div>
+                        <div class="form-group">
+                            <label>Base de cálculo:</label>
+                            <select id="baseCalculo" onchange="mostrarValorBase()">
+                                <option value="">Selecione</option>
+                                <option value="total">Total Entradas</option>
+                                <option value="especifico">Valor Específico</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="valorBaseGroup" style="display:none;">
+                            <label>Valor Base (R$):</label>
+                            <input type="number" id="valorBase" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <button class="btn btn-small" onclick="calcularPercentual()">Calcular %</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-small" onclick="adicionarMovimentacao()">Adicionar</button>
+                    <button class="btn btn-small btn-secondary" onclick="limparCampos()">Limpar</button>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="dashboard">
+                <!-- Tabela de Movimentações -->
+                <div class="table-section">
+                    <h3>Movimentações</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Tipo</th>
+                                <th>Categoria</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaMovimentacoes">
+                            <tr>
+                                <td colspan="5" style="text-align:center; padding:20px; color:#999;">
+                                    Nenhuma movimentação cadastrada
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-secondary" style="margin-top:15px;" onclick="removerSelecionado()">
+                        Remover Selecionado
+                    </button>
+                </div>
+
+                <!-- Resumo -->
+                <div class="resumo-section">
+                    <h3>Resumo Financeiro</h3>
+                    <div class="resumo-item anterior" id="resumoAnterior">
+                        Saldo Ano Anterior: R$ 0,00
+                    </div>
+                    <div class="resumo-item entradas" id="resumoEntradas">
+                        Total Entradas: R$ 0,00
+                    </div>
+                    <div class="resumo-item saidas" id="resumoSaidas">
+                        Total Saídas: R$ 0,00
+                    </div>
+                    <div class="resumo-item saldo" id="resumoSaldo">
+                        Saldo Atual: R$ 0,00
+                    </div>
+                    <div class="resumo-item total" id="resumoTotal">
+                        Saldo Total: R$ 0,00
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn-action btn-graficos" onclick="mostrarGraficos()">
+                            📊 Gráficos
+                        </button>
+                        <button class="btn-action btn-previsao" onclick="mostrarPrevisao()">
+                            📈 Previsão Anual
+                        </button>
+                        <button class="btn-action btn-pdf" onclick="gerarPDF()">
+                            📄 Gerar PDF
+                        </button>
+                        <label for="fileImport" class="file-label" style="text-align:center;">
+                            📥 Importar Excel/PDF
+                        </label>
+                        <input type="file" id="fileImport" class="file-input" accept=".xlsx,.xls,.pdf" onchange="importarArquivo()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé com Links -->
+        <div class="footer">
+            <p>Sistema de Tesouraria - Igreja Presbiteriana do Brasil</p>
+            <div class="links">
+                <a href="https://github.com/seu-usuario/livro-caixa" target="_blank">📂 Repositório GitHub</a>
+                <a href="https://app.netlify.com/start/deploy?repository=https://github.com/seu-usuario/livro-caixa" target="_blank">🚀 Deploy no Netlify</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Gráficos -->
+    <div id="modalGraficos" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Gráficos Comparativos</h2>
+                <span class="close" onclick="fecharModal('modalGraficos')">&times;</span>
+            </div>
+            <div id="graficosContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal para Previsão -->
+    <div id="modalPrevisao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Previsão Anual</h2>
+                <span class="close" onclick="fecharModal('modalPrevisao')">&times;</span>
+            </div>
+            <div id="previsaoContent"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Dados globais
+        let usuarioAtual = null;
+        let movimentacoes = [];
+        let linhaSelecionada = null;
+        let saldoAnteriorValue = 0;
+
+        const categoriasEntrada = [
+            "Dízimo", "Oferta", "Ofertas Especiais", "Missões",
+            "Outros Recebimentos"
+        ];
+
+        const categoriasSaida = [
+            "Manutenção Predial", "Material de limpeza", "Contas Fixas", "Saúde",
+            "Eventos", "Material EBD", "Cotas Estatutárias", "Outros Gastos",
+            "Contador", "Material Evangelistico", "côngrua pastoral"
+        ];
+
+        // Inicializar data de hoje
+        document.getElementById('data').valueAsDate = new Date();
+
+        // Carregar dados do localStorage
+        function carregarDados() {
+            const dados = localStorage.getItem('livroCaixa');
+            if (dados) {
+                const parsed = JSON.parse(dados);
+                return parsed;
+            }
+            return { usuarios: {}, movimentacoes: {} };
+        }
+
+        function salvarDados(dados) {
+            localStorage.setItem('livroCaixa', JSON.stringify(dados));
+        }
+
+        // Login
+        function fazerLogin() {
+            const usuario = document.getElementById('loginUsuario').value.trim();
+            const senha = document.getElementById('loginSenha').value;
+
+            if (!usuario || !senha) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            const dados = carregarDados();
+            
+            if (dados.usuarios[usuario] && dados.usuarios[usuario].senha === senha) {
+                usuarioAtual = usuario;
+                document.getElementById('nomeUsuario').textContent = usuario;
+                
+                // Carregar movimentações do usuário
+                movimentacoes = dados.movimentacoes[usuario] || [];
+                saldoAnteriorValue = dados.usuarios[usuario].saldoAnterior || 0;
+                document.getElementById('saldoAnterior').value = saldoAnteriorValue;
+                
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainScreen').classList.add('active');
+                
+                atualizarTabela();
+                atualizarResumo();
+            } else {
+                alert('Usuário ou senha inválidos!');
+            }
+        }
+
+        function mostrarCadastro() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('cadastroScreen').classList.remove('hidden');
+        }
+
+        function voltarLogin() {
+            document.getElementById('cadastroScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+
+        function cadastrarUsuario() {
+            const usuario = document.getElementById('cadastroUsuario').value.trim();
+            const senha = document.getElementById('cadastroSenha').value;
+
+            if (!usuario || !senha) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            if (senha.length < 4) {
+                alert('A senha deve ter pelo menos 4 caracteres!');
+                return;
+            }
+
+            const dados = carregarDados();
+
+            if (dados.usuarios[usuario]) {
+                alert('Usuário já existe! Escolha outro nome.');
+                return;
+            }
+
+            dados.usuarios[usuario] = { senha: senha, saldoAnterior: 0 };
+            dados.movimentacoes[usuario] = [];
+            salvarDados(dados);
+
+            alert('Usuário cadastrado com sucesso! Faça login para continuar.');
+            voltarLogin();
+        }
+
+        function sair() {
+            usuarioAtual = null;
+            movimentacoes = [];
+            document.getElementById('mainScreen').classList.remove('active');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginUsuario').value = '';
+            document.getElementById('loginSenha').value = '';
+        }
+
+        // Atualizar categorias
+        function atualizarCategorias() {
+            const tipo = document.getElementById('tipo').value;
+            const categoriaSelect = document.getElementById('categoria');
+            
+            categoriaSelect.innerHTML = '<option value="">Selecione</option>';
+            
+            const categorias = tipo === 'Entrada' ? categoriasEntrada : categoriasSaida;
+            
+            categorias.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                categoriaSelect.appendChild(option);
+            });
+        }
+
+        // Mostrar campo de valor base
+        function mostrarValorBase() {
+            const base = document.getElementById('baseCalculo').value;
+            const valorBaseGroup = document.getElementById('valorBaseGroup');
+            
+            if (base === 'especifico') {
+                valorBaseGroup.style.display = 'block';
+            } else {
+                valorBaseGroup.style.display = 'none';
+            }
+        }
+
+        // Calcular percentual
+        function calcularPercentual() {
+            const percentual = parseFloat(document.getElementById('percentual').value);
+            const base = document.getElementById('baseCalculo').value;
+
+            if (!percentual || !base) {
+                alert('Preencha a porcentagem e selecione a base de cálculo!');
+                return;
+            }
+
+            if (percentual <= 0 || percentual > 100) {
+                alert('A porcentagem deve estar entre 0 e 100!');
+                return;
+            }
+
+            let valorCalculado = 0;
+
+            if (base === 'total') {
+                const totalEntradas = movimentacoes
+                    .filter(m => m.tipo === 'Entrada')
+                    .reduce((sum, m) => sum + m.valor, 0);
+                
+                if (totalEntradas === 0) {
+                    alert('Não há entradas cadastradas!');
+                    return;
+                }
+                
+                valorCalculado = (percentual / 100) * totalEntradas;
+                alert(`${percentual}% de R$ ${totalEntradas.toFixed(2)} = R$ ${valorCalculado.toFixed(2)}`);
+            } else {
+                const valorBase = parseFloat(document.getElementById('valorBase').value);
+                if (!valorBase || valorBase <= 0) {
+                    alert('Digite um valor base válido!');
+                    return;
+                }
+                valorCalculado = (percentual / 100) * valorBase;
+                alert(`${percentual}% de R$ ${valorBase.toFixed(2)} = R$ ${valorCalculado.toFixed(2)}`);
+            }
+
+            document.getElementById('valor').value = valorCalculado.toFixed(2);
+        }
+
+        // Adicionar movimentação
+        function adicionarMovimentacao() {
+            const data = document.getElementById('data').value;
+            const tipo = document.getElementById('tipo').value;
+            const categoria = document.getElementById('categoria').value;
+            const descricao = document.getElementById('descricao').value;
+            const valor = parseFloat(document.getElementById('valor').value);
+
+            if (!data || !tipo || !categoria || !descricao || !valor) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            const movimentacao = {
+                data: data,
+                tipo: tipo,
+                categoria: categoria,
+                descricao: descricao,
+                valor: valor
+            };
+
+            movimentacoes.push(movimentacao);
+            
+            // Salvar no localStorage
+            const dados = carregarDados();
+            dados.movimentacoes[usuarioAtual] = movimentacoes;
+            salvarDados(dados);
+
+            ordenarPorData();
+            atualizarTabela();
+            atualizarResumo();
+            limparCampos();
+        }
+
+        function ordenarPorData() {
+            movimentacoes.sort((a, b) => new Date(a.data) - new Date(b.data));
+        }
+
+        function limparCampos() {
+            document.getElementById('data').valueAsDate = new Date();
+            document.getElementById('tipo').value = '';
+            document.getElementById('categoria').innerHTML = '<option value="">Selecione o tipo primeiro</option>';
+            document.getElementById('descricao').value = '';
+            document.getElementById('valor').value = '';
+            document.getElementById('percentual').value = '';
+            document.getElementById('baseCalculo').value = '';
+            document.getElementById('valorBase').value = '';
+            document.getElementById('valorBaseGroup').style.display = 'none';
+        }
+
+        function atualizarSaldoAnterior() {
+            const novoSaldo = parseFloat(document.getElementById('saldoAnterior').value);
+            if (isNaN(novoSaldo)) {
+                alert('Digite um valor válido!');
+                return;
+            }
+            saldoAnteriorValue = novoSaldo;
+            
+            const dados = carregarDados();
+            if (usuarioAtual && dados.usuarios[usuarioAtual]) {
+                dados.usuarios[usuarioAtual].saldoAnterior = saldoAnteriorValue;
+                salvarDados(dados);
+            }
+            
+            atualizarResumo();
+            alert('Saldo anterior atualizado!');
+        }
+
+        function atualizarTabela() {
+            const tbody = document.getElementById('tabelaMovimentacoes');
+            tbody.innerHTML = '';
+
+            if (movimentacoes.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding:20px; color:#999;">
+                            Nenhuma movimentação cadastrada
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            movimentacoes.forEach((mov, index) => {
+                const tr = document.createElement('tr');
+                tr.onclick = () => selecionarLinha(tr, index);
+                
+                // Format date (UTC to avoid timezone issues)
+                const dataObj = new Date(mov.data);
+                const dataFormatada = dataObj.toLocaleDateString('pt-BR', {timeZone: 'UTC'});
+
+                tr.innerHTML = `
+                    <td>${dataFormatada}</td>
+                    <td>${mov.tipo}</td>
+                    <td>${mov.categoria}</td>
+                    <td>${mov.descricao}</td>
+                    <td style="color: ${mov.tipo === 'Entrada' ? 'green' : 'red'}">
+                        R$ ${mov.valor.toFixed(2)}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function selecionarLinha(tr, index) {
+            const linhas = document.querySelectorAll('tbody tr');
+            linhas.forEach(l => l.classList.remove('selected'));
+            
+            if (linhaSelecionada === index) {
+                linhaSelecionada = null;
+            } else {
+                tr.classList.add('selected');
+                linhaSelecionada = index;
+            }
+        }
+
+        function removerSelecionado() {
+            if (linhaSelecionada === null) {
+                alert('Selecione uma movimentação para remover!');
+                return;
+            }
+
+            if (confirm('Tem certeza que deseja remover esta movimentação?')) {
+                movimentacoes.splice(linhaSelecionada, 1);
+                
+                const dados = carregarDados();
+                dados.movimentacoes[usuarioAtual] = movimentacoes;
+                salvarDados(dados);
+
+                linhaSelecionada = null;
+                atualizarTabela();
+                atualizarResumo();
+            }
+        }
+
+        function atualizarResumo() {
+            const totalEntradas = movimentacoes
+                .filter(m => m.tipo === 'Entrada')
+                .reduce((acc, m) => acc + m.valor, 0);
+
+            const totalSaidas = movimentacoes
+                .filter(m => m.tipo === 'Saida')
+                .reduce((acc, m) => acc + m.valor, 0);
+
+            const saldoAtual = totalEntradas - totalSaidas;
+            const saldoTotal = saldoAnteriorValue + saldoAtual;
+
+            document.getElementById('resumoAnterior').textContent = `Saldo Ano Anterior: R$ ${saldoAnteriorValue.toFixed(2)}`;
+            document.getElementById('resumoEntradas').textContent = `Total Entradas: R$ ${totalEntradas.toFixed(2)}`;
+            document.getElementById('resumoSaidas').textContent = `Total Saídas: R$ ${totalSaidas.toFixed(2)}`;
+            document.getElementById('resumoSaldo').textContent = `Saldo Atual: R$ ${saldoAtual.toFixed(2)}`;
+            document.getElementById('resumoTotal').textContent = `Saldo Total: R$ ${saldoTotal.toFixed(2)}`;
+        }
+
+        // Gráficos
+        let chartInstance = null;
+        let chartEvolucaoInstance = null;
+
+        function mostrarGraficos() {
+            document.getElementById('modalGraficos').style.display = 'block';
+            
+            const ctx = document.createElement('canvas');
+            const ctxEvolucao = document.createElement('canvas');
+            ctxEvolucao.style.marginTop = '30px';
+
+            const container = document.getElementById('graficosContent');
+            container.innerHTML = '';
+            container.appendChild(ctx);
+            container.appendChild(document.createElement('hr'));
+            container.appendChild(ctxEvolucao);
+
+            const totalEntradas = movimentacoes
+                .filter(m => m.tipo === 'Entrada')
+                .reduce((acc, m) => acc + m.valor, 0);
+
+            const totalSaidas = movimentacoes
+                .filter(m => m.tipo === 'Saida')
+                .reduce((acc, m) => acc + m.valor, 0);
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            if (chartEvolucaoInstance) {
+                chartEvolucaoInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Entradas', 'Saídas'],
+                    datasets: [{
+                        data: [totalEntradas, totalSaidas],
+                        backgroundColor: ['#005824', '#333333']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: 'Entradas vs Saídas' }
+                    }
+                }
+            });
+
+            // Gráfico Evolutivo
+            const sortedMovs = [...movimentacoes].sort((a, b) => new Date(a.data) - new Date(b.data));
+            let saldoAcumulado = saldoAnteriorValue;
+            const labels = ['Início'];
+            const dataPoints = [saldoAcumulado];
+
+            sortedMovs.forEach(m => {
+                if(m.tipo === 'Entrada') saldoAcumulado += m.valor;
+                else saldoAcumulado -= m.valor;
+                
+                labels.push(new Date(m.data).toLocaleDateString('pt-BR', {timeZone: 'UTC'}));
+                dataPoints.push(saldoAcumulado);
+            });
+
+            chartEvolucaoInstance = new Chart(ctxEvolucao, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Evolução do Saldo',
+                        data: dataPoints,
+                        borderColor: '#005824',
+                        backgroundColor: 'rgba(0, 88, 36, 0.1)',
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: { display: true, text: 'Evolução Financeira' }
+                    }
+                }
+            });
+        }
+
+        function fecharModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        function mostrarPrevisao() {
+            document.getElementById('modalPrevisao').style.display = 'block';
+            const container = document.getElementById('previsaoContent');
+            
+            const meses = {};
+            movimentacoes.forEach(m => {
+                const data = new Date(m.data);
+                const mesKey = `${data.getFullYear()}-${data.getMonth()}`;
+                if (!meses[mesKey]) meses[mesKey] = { entradas: 0, saidas: 0 };
+                if (m.tipo === 'Entrada') meses[mesKey].entradas += m.valor;
+                else meses[mesKey].saidas += m.valor;
+            });
+
+            const numMeses = Object.keys(meses).length || 1;
+            let totalEntradas = 0, totalSaidas = 0;
+            Object.values(meses).forEach(m => { totalEntradas += m.entradas; totalSaidas += m.saidas; });
+
+            const mediaEntradas = totalEntradas / numMeses;
+            const mediaSaidas = totalSaidas / numMeses;
+            const projecaoAnual = (mediaEntradas - mediaSaidas) * 12;
+
+            container.innerHTML = `
+                <div style="text-align: center;">
+                    <p><strong>Média Mensal Entradas:</strong> R$ ${mediaEntradas.toFixed(2)}</p>
+                    <p><strong>Média Mensal Saídas:</strong> R$ ${mediaSaidas.toFixed(2)}</p>
+                    <hr style="margin: 15px 0;">
+                    <h3>Projeção Anual: R$ ${projecaoAnual.toFixed(2)}</h3>
+                </div>`;
+        }
+
+        function gerarPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Título
+            doc.setFontSize(18);
+            doc.setTextColor(0, 88, 36); // Verde IPB
+            doc.text('Relatório Financeiro', 14, 22);
+            
+            // Resumo Financeiro
+            doc.setFontSize(11);
+            doc.setTextColor(0, 0, 0);
+            
+            const totalEntradas = movimentacoes.filter(m => m.tipo === 'Entrada').reduce((acc, m) => acc + m.valor, 0);
+            const totalSaidas = movimentacoes.filter(m => m.tipo === 'Saida').reduce((acc, m) => acc + m.valor, 0);
+            const saldoAtual = totalEntradas - totalSaidas;
+            const saldoTotal = saldoAnteriorValue + saldoAtual;
+
+            let y = 35;
+            doc.text(`Saldo Anterior: R$ ${saldoAnteriorValue.toFixed(2)}`, 14, y); y += 7;
+            doc.text(`Total Entradas: R$ ${totalEntradas.toFixed(2)}`, 14, y); y += 7;
+            doc.text(`Total Saídas: R$ ${totalSaidas.toFixed(2)}`, 14, y); y += 7;
+            doc.setFont(undefined, 'bold');
+            doc.text(`Saldo Total: R$ ${saldoTotal.toFixed(2)}`, 14, y);
+            doc.setFont(undefined, 'normal');
+            
+            const rows = movimentacoes.map(m => [
+                new Date(m.data).toLocaleDateString('pt-BR', {timeZone: 'UTC'}),
+                m.tipo, m.categoria, m.descricao, `R$ ${m.valor.toFixed(2)}`
+            ]);
+
+            doc.autoTable({ 
+                head: [["Data", "Tipo", "Categoria", "Descrição", "Valor"]], 
+                body: rows, 
+                startY: y + 10,
+                headStyles: { fillColor: [0, 88, 36] }
+            });
+            doc.save('relatorio_financeiro.pdf');
+        }
+
+        function importarArquivo() {
+            const file = document.getElementById('fileImport').files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const workbook = XLSX.read(new Uint8Array(e.target.result), {type: 'array'});
+                const json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                json.forEach(row => {
+                    if (row['Valor']) {
+                        movimentacoes.push({
+                            data: row['Data'] ? new Date(row['Data']).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+                            tipo: row['Tipo'] || 'Entrada',
+                            categoria: row['Categoria'] || 'Outros',
+                            descricao: row['Descricao'] || 'Importado',
+                            valor: parseFloat(row['Valor'])
+                        });
+                    }
+                });
+                salvarDados({ usuarios: carregarDados().usuarios, movimentacoes: { ...carregarDados().movimentacoes, [usuarioAtual]: movimentacoes } });
+                atualizarTabela(); atualizarResumo(); alert('Importado com sucesso!');
+            };
+            reader.readAsArrayBuffer(file);
+        }
+    </script>
+</body>
+</html>
